@@ -1,0 +1,82 @@
+/* Dynasty exhibition pages – layered reveal + pillar parallax */
+
+.dynasty-hero .hero-bg { filter: brightness(0.38) saturate(0.9); }
+
+.dynasty-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.dynasty-meta .meta-chip {
+  padding: var(--space-xs) var(--space-md);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-gold);
+  border-radius: 3px;
+  font-size: 0.85rem;
+  color: var(--champagne);
+}
+
+.dynasty-meta .meta-chip strong {
+  color: var(--gold-300);
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+/* Ruler / monument card with floating emblem hover */
+.dynasty-card-img { height: 300px; }
+
+/* Section narrative */
+.narrative {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+.narrative + .narrative { margin-top: var(--space-md); }
+
+/* Timeline drawing line */
+.dynasty-timeline {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding-left: var(--space-xl);
+}
+
+.dynasty-timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, var(--gold-500), var(--gold-400), transparent);
+}
+
+.dynasty-timeline .tl-item {
+  position: relative;
+  margin-bottom: var(--space-xl);
+}
+
+.dynasty-timeline .tl-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--space-xl) + 2px);
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gold-400);
+  box-shadow: 0 0 12px rgba(212, 160, 23, 0.6);
+}
+
+.dynasty-timeline .tl-item h3 {
+  color: var(--gold-300);
+  font-family: var(--font-display);
+  margin-bottom: var(--space-xs);
+}
+
+.dynasty-timeline .tl-item p { color: var(--text-secondary); font-size: 0.95rem; }

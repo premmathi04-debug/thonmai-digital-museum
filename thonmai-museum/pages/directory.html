@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Museum Directory – THONMAI</title>
+  <link rel="stylesheet" href="../styles/fonts.css" />
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="../styles/effects.css" />
+  <link rel="stylesheet" href="../styles/directory.css" />
+</head>
+<body>
+
+  <header class="page-hero page-hero-short">
+    <div class="hero-bg" style="background-image:url('../images/pexels-34071244-1920.jpeg')"></div>
+    <div class="hero-overlay"></div>
+    <div class="dust-layer"></div>
+    <div class="page-hero-content">
+      <h1 data-i18n="directory_heading">Museum Directory</h1>
+      <p class="page-tagline" data-i18n="directory_hero_tagline">Enter and explore the museum wings</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section directory-section">
+      <div class="container">
+        <p class="directory-intro reveal" data-i18n="directory_intro">Move through the museum with your keyboard, drag with your mouse, or tap a room to enter.</p>
+        <p class="directory-hint reveal" data-i18n="keyboard_hint">Use WASD / arrow keys, drag, or tap to navigate</p>
+
+        <!-- 3D corridor -->
+        <div class="corridor-wrap" id="corridorWrap" tabindex="0" aria-label="Museum rooms">
+          <div class="corridor" id="corridor">
+            <!-- rooms injected by JS -->
+          </div>
+        </div>
+
+        <!-- Accessible alternative: list of room links -->
+        <div class="room-list reveal" id="roomList">
+          <h2 class="sr-only" data-i18n="directory_heading">Museum Directory</h2>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="page-transition" id="page-transition"></div>
+
+  <script src="../scripts/i18n.js"></script>
+  <script src="../scripts/main.js"></script>
+  <script src="../scripts/directory.js"></script>
+</body>
+</html>

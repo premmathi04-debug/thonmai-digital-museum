@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>THONMAI QA</title></head>
+<body>
+<pre id="report">PENDING</pre>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var lang = params.get('lang') || 'ta';
+  var width = parseInt(params.get('w') || '1366', 10);
+  var height = parseInt(params.get('h') || '768', 10);
+  var mode = params.get('mode') || 'full';
+  var pages = (params.get('pages') || 'index.html,pages/about.html,pages/directory.html,pages/explorer.html,pages/gallery.html,pages/timeline.html,pages/chera.html,pages/chola.html,pages/pandya.html,pages/pallava.html,pages/nayak.html').split(',');
+  localStorage.setItem('thonmai-lang', lang);
+  var report = {};
+  var f = document.createElement('iframe');
+  f.style.cssText = 'position:absolute;left:-9999px;top:0;border:0;';
+  f.style.width = width + 'px';
+  f.style.height = height + 'px';
+  document.body.appendChild(f);
+
+  function clean(s) { return s.replace(/\s+/g, ' ').trim(); }
+
+  function inspect(p) {
+    var d = f.contentDocument, w = f.contentWindow;
+    var dict = w.eval('i18n.' + lang);
+    var enDict = w.eval('i18n.en');
+    var res = {
+      lang: d.documentElement.getAttribute('data-lang'),
+      htmlLang: d.documentElement.getAttribute('lang'),
+      title: d.title,
+      docW: d.documentElement.scrollWidth,
+      viewW: w.innerWidth,
+      overflow: d.documentElement.scrollWidth > w.innerWidth + 1,
+      missingKeys: [],
+      tagMismatch: [],
+      leftovers: [],
+      badAlts: [],
+      badAria: [],
+      dynamic: {}
+    };
+    d.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-aria]').forEach(function (el) {
+      var k = el.dataset.i18n || el.dataset.i18nHtml || el.dataset.i18nAria;
+      if (!dict[k]) res.missingKeys.push(k);
+      if (el.dataset.i18nHtml && dict[k] && dict[k].indexOf('<') !== -1 && el.children.length === 0) res.tagMismatch.push(k);
+    });
+    if (lang === 'ta') {
+      var walk = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT);
+      var n;
+      while (n = walk.nextNode()) {
+        var t = n.textContent.trim();
+        if (!t || !/[A-Za-z]{3,}/.test(t)) continue;
+        var par = n.parentElement;
+        if (!par || par.closest('script,style,.sr-only')) continue;
+        res.leftovers.push((par.tagName + '.' + par.className).slice(0, 30) + ': ' + t.slice(0, 100));
+      }
+      d.querySelectorAll('img').forEach(function (img) {
+        var a = img.getAttribute('alt') || '';
+        if (/[A-Za-z]{4,}/.test(a) && !/Pexels|THONMAI|UNESCO/.test(a)) res.badAlts.push(a);
+      });
+    }
+    var wc = d.getElementById('corridor');
+    if (wc) res.dynamic.doors = [].map.call(d.querySelectorAll('.room-door .door-sub, .room-door h3, .room-door .door-enter'), function (x) { return x.textContent; }).slice(0, 9);
+    var wr = d.getElementById('dynastyRing');
+    if (wr) res.dynamic.cards = [].map.call(d.querySelectorAll('.dynasty-card h3, .dynasty-card .card-label span'), function (x) { return x.textContent; });
+    var wg = d.getElementById('galleryCurve');
+    if (wg) res.dynamic.tiles = [].map.call(d.querySelectorAll('.artifact-tile h3, .artifact-tile .tile-caption span'), function (x) { return x.textContent; }).slice(0, 6);
+    var wt = d.getElementById('timeline');
+    if (wt) res.dynamic.tlDates = [].map.call(d.querySelectorAll('.tl-date'), function (x) { return clean(x.textContent); });
+    res.missingKeys = Array.from(new Set(res.missingKeys));
+    res.tagMismatch = Array.from(new Set(res.tagMismatch));
+    return res;
+  }
+
+  var idx = 0;
+  function next() {
+    if (idx >= pages.length) {
+      document.getElementById('report').textContent = 'B64:' + btoa(unescape(encodeURIComponent(JSON.stringify(report))));
+      return;
+    }
+    var p = pages[idx++];
+    f.onload = function () {
+      setTimeout(function () {
+        try { report[p] = inspect(p); } catch (e) { report[p] = { error: String(e) }; }
+        next();
+      }, 60);
+    };
+    f.src = '/' + p + '?qa=' + Date.now() + '_' + idx;
+  }
+  next();
+})();
+</script>
+</body></html>

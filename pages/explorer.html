@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynasty Explorer – THONMAI</title>
+  <link rel="stylesheet" href="../styles/fonts.css" />
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="../styles/effects.css" />
+  <link rel="stylesheet" href="../styles/explorer.css" />
+</head>
+<body data-title-key="doc_title_explorer">
+
+  <div class="explorer-stage" id="explorerStage">
+    <!-- changing background layer -->
+    <div class="explorer-bg" id="explorerBg"></div>
+    <div class="explorer-bg-overlay"></div>
+
+    <div class="explorer-content">
+      <p class="explorer-title-tamil">தொன்மை</p>
+      <h1 data-i18n="nav_explorer">Dynasty Explorer</h1>
+      <p class="explorer-tagline" data-i18n="explorer_hero_tagline">Five great Tamil dynasties, one continuous story</p>
+      <p class="explorer-intro" data-i18n="explorer_intro">Select a dynasty to enter its exhibition.</p>
+      <p class="explorer-hint" data-i18n="explorer_hint">Drag, swipe or use ← → keys to rotate</p>
+    </div>
+
+    <!-- circular 2.5D selector -->
+    <div class="dynasty-ring" id="dynastyRing" tabindex="0" data-i18n-aria="aria_dynasty_selector" aria-label="Dynasty selector">
+      <!-- cards injected by JS -->
+    </div>
+
+    <div class="explorer-actions">
+      <a href="#" class="btn btn-gold" id="enterBtn" data-i18n="enter_exhibition">Enter Exhibition</a>
+      <a href="directory.html" class="btn btn-outline" data-i18n="back">Back</a>
+    </div>
+  </div>
+
+  <div class="page-transition" id="page-transition"></div>
+
+  <script src="../scripts/i18n.js"></script>
+  <script src="../scripts/main.js"></script>
+  <script src="../scripts/explorer.js"></script>
+</body>
+</html>

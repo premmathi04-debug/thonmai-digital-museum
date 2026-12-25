@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artifact Gallery – THONMAI</title>
+  <link rel="stylesheet" href="../styles/fonts.css" />
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="../styles/effects.css" />
+  <link rel="stylesheet" href="../styles/gallery.css" />
+</head>
+<body>
+
+  <header class="page-hero page-hero-short">
+    <div class="hero-bg" style="background-image:url('../images/pexels-31695660-1920.jpeg')"></div>
+    <div class="hero-overlay"></div>
+    <div class="dust-layer"></div>
+    <div class="page-hero-content">
+      <h1 data-i18n="nav_gallery">Artifact Gallery</h1>
+      <p class="page-tagline" data-i18n="gallery_hero_tagline">Walk through the treasures of Tamil heritage</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section gallery-section">
+      <div class="container">
+        <p class="gallery-intro reveal" data-i18n="gallery_intro">Drag, scroll or use your keyboard to move through the curved gallery. Select any artefact to open its detail panel.</p>
+        <p class="gallery-count reveal"><span id="galleryCount"></span> <span data-i18n="gallery_count">exhibits</span></p>
+
+        <div class="gallery-filters reveal" id="galleryFilters">
+          <button class="filter-btn active" data-filter="all" data-i18n="gallery_all">All Exhibits</button>
+          <button class="filter-btn" data-filter="bronze" data-i18n="cat_bronze">Bronze Sculptures</button>
+          <button class="filter-btn" data-filter="coins" data-i18n="cat_coins">Ancient Coins</button>
+          <button class="filter-btn" data-filter="pottery" data-i18n="cat_pottery">Pottery and Objects</button>
+          <button class="filter-btn" data-filter="manuscripts" data-i18n="cat_manuscripts">Manuscripts and Literature</button>
+          <button class="filter-btn" data-filter="jewellery" data-i18n="cat_jewellery">Jewellery</button>
+          <button class="filter-btn" data-filter="architecture" data-i18n="cat_architecture">Architecture and Sculpture</button>
+          <button class="filter-btn" data-filter="life" data-i18n="cat_life">Traditional Life and Culture</button>
+        </div>
+
+        <div class="gallery-stage" id="galleryStage" tabindex="0" aria-label="Artifact gallery">
+          <div class="gallery-curve" id="galleryCurve"></div>
+        </div>
+
+        <div class="room-list reveal" id="galleryFlatList">
+          <h2 class="sr-only" data-i18n="nav_gallery">Artifact Gallery</h2>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail panel -->
+  <div class="artifact-detail" id="artifactDetail" aria-hidden="true">
+    <div class="detail-backdrop" id="detailBackdrop"></div>
+    <div class="detail-panel" role="dialog" aria-modal="true">
+      <button class="detail-close" id="detailClose" data-i18n="close_detail">Close</button>
+      <img id="detailImg" src="" alt="" />
+      <div class="detail-body">
+        <h3 id="detailName"></h3>
+        <p class="detail-tamil" id="detailTamil"></p>
+        <div class="detail-fields">
+          <p><strong data-i18n="period">Period</strong><span id="detailPeriod"></span></p>
+          <p><strong data-i18n="material">Material</strong><span id="detailMaterial"></span></p>
+          <p><strong data-i18n="origin">Origin</strong><span id="detailOrigin"></span></p>
+          <p><strong data-i18n="significance">Historical Significance</strong><span id="detailSig"></span></p>
+        </div>
+        <p class="detail-credit" id="detailCredit"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-transition" id="page-transition"></div>
+
+  <script src="../scripts/i18n.js"></script>
+  <script src="../scripts/gallery-data.js"></script>
+  <script src="../scripts/main.js"></script>
+  <script src="../scripts/gallery.js"></script>
+</body>
+</html>
