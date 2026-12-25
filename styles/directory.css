@@ -168,3 +168,9 @@
   .corridor-wrap { height: 420px; }
   .room-door { width: 240px; height: 340px; margin-left: -120px; margin-top: -170px; }
 }
+
+@media (max-width: 480px) {
+  .corridor-wrap { height: 360px; }
+  .room-door { width: 200px; height: 290px; margin-left: -100px; margin-top: -145px; }
+  .room-list { grid-template-columns: 1fr; }
+}

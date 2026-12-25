@@ -33,6 +33,7 @@
       overflow: d.documentElement.scrollWidth > w.innerWidth + 1,
       missingKeys: [],
       tagMismatch: [],
+      enMismatch: [],
       leftovers: [],
       badAlts: [],
       badAria: [],
@@ -43,6 +44,11 @@
       var k = el.dataset.i18n || el.dataset.i18nHtml || el.dataset.i18nAria;
       if (!dict[k]) res.missingKeys.push(k);
       if (el.dataset.i18nHtml && dict[k] && dict[k].indexOf('<') !== -1 && el.children.length === 0) res.tagMismatch.push(k);
+      if (lang === 'en' && el.dataset.i18n && enDict[k] != null) {
+        var rendered = clean(el.textContent);
+        var expected = clean(enDict[k].replace(/<[^>]+>/g, ''));
+        if (rendered !== expected) res.enMismatch.push(k + ': "' + rendered.slice(0, 60) + '" vs "' + expected.slice(0, 60) + '"');
+      }
     });
     if (lang === 'ta') {
       var walk = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT);
@@ -72,6 +78,17 @@
       }
     });
     res.clipped = res.clipped.slice(0, 25);
+    if (res.overflow) {
+      res.overflowing = [];
+      d.querySelectorAll('body *').forEach(function (el) {
+        if (el.closest('.dust-layer,.portal-doors')) return;
+        var r = el.getBoundingClientRect();
+        if (r.width > 0 && r.right > w.innerWidth + 1) {
+          res.overflowing.push((el.tagName + '.' + el.className).slice(0, 38) + ' [' + Math.round(r.left) + ',' + Math.round(r.right) + ']');
+        }
+      });
+      res.overflowing = res.overflowing.slice(0, 30);
+    }
     var brand = d.querySelector('.nav-brand'), ctrl = d.querySelector('.nav-controls');
     if (brand && ctrl) {
       var br = brand.getBoundingClientRect(), cr = ctrl.getBoundingClientRect();

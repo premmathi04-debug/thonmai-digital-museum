@@ -41,7 +41,13 @@
     return card;
   });
 
+  function spread() {
+    const w = window.innerWidth;
+    return w < 480 ? 120 : (w < 768 ? 155 : 195);
+  }
+
   function layout() {
+    const step = spread();
     cards.forEach(function (card, idx) {
       let d = idx - current;
       // wrap to shortest path around circle
@@ -49,7 +55,7 @@
       if (d < -N / 2) d += N;
       const angle = d * 32;
       const z = -Math.abs(d) * 260;
-      card.style.transform = 'translateX(' + (d * 195) + 'px) translateZ(' + z + 'px) rotateY(' + (-angle) + 'deg)';
+      card.style.transform = 'translateX(' + (d * step) + 'px) translateZ(' + z + 'px) rotateY(' + (-angle) + 'deg)';
       card.style.opacity = Math.abs(d) > 2 ? 0 : 1 - Math.abs(d) * 0.28;
       card.style.pointerEvents = Math.abs(d) > 2 ? 'none' : 'auto';
       card.style.zIndex = String(50 - Math.abs(d));
@@ -100,5 +106,6 @@
     labelCards();
   });
 
+  window.addEventListener('resize', layout);
   layout();
 })();

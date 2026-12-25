@@ -643,6 +643,30 @@ button {
 }
 
 @media (max-width: 768px) {
+  .main-nav {
+    padding: 0 var(--space-md);
+    gap: var(--space-xs);
+  }
+
+  .nav-brand {
+    font-size: 1.05rem;
+    gap: 8px;
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+
+  .nav-brand .brand-tamil { font-size: 1.15rem; }
+
+  .nav-controls {
+    gap: var(--space-xs);
+    flex: 0 0 auto;
+  }
+
+  .lang-toggle button {
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+
   .nav-links {
     position: fixed;
     top: var(--nav-height);
@@ -650,9 +674,12 @@ button {
     right: 0;
     background: rgba(26, 15, 10, 0.97);
     flex-direction: column;
-    padding: var(--space-lg);
+    align-items: stretch;
+    padding: var(--space-md);
     gap: var(--space-xs);
     border-bottom: 1px solid var(--border-gold);
+    max-height: calc(100vh - var(--nav-height));
+    overflow-y: auto;
     transform: translateY(-100%);
     opacity: 0;
     pointer-events: none;
@@ -665,6 +692,23 @@ button {
     pointer-events: all;
   }
 
+  .nav-links a { padding: var(--space-xs) var(--space-sm); }
+
+  .nav-dropdown .dropdown-menu {
+    position: static;
+    display: none;
+    min-width: 0;
+    padding: 0 0 0 var(--space-md);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    opacity: 1;
+    pointer-events: all;
+    transform: none;
+  }
+
+  .nav-dropdown.open .dropdown-menu { display: block; }
+
   .nav-hamburger { display: flex; }
 
   .section { padding: var(--space-2xl) 0; }
@@ -674,5 +718,8 @@ button {
 
 @media (max-width: 480px) {
   .container { padding: 0 var(--space-md); }
-  .card-grid { grid-template-columns: 1fr; }
+  .card-grid, .feature-list, .footer-grid { grid-template-columns: 1fr; }
+  .hero-content { padding: var(--space-md); }
+  .btn { padding: var(--space-sm) var(--space-md); }
+  .museum-card .card-image { height: 210px; }
 }

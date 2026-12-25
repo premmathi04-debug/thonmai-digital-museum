@@ -92,6 +92,12 @@
     drop.href = isInner ? 'explorer.html' : 'pages/explorer.html';
     dynLi.addEventListener('mouseenter', function () { dynLi.classList.add('open'); });
     dynLi.addEventListener('mouseleave', function () { dynLi.classList.remove('open'); });
+    drop.addEventListener('click', function (e) {
+      if (window.matchMedia('(max-width: 768px)').matches) {
+        e.preventDefault();
+        dynLi.classList.toggle('open');
+      }
+    });
   }
 
   function applyLanguage(lang, silent) {

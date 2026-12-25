@@ -221,5 +221,14 @@
   .gallery-stage { height: 460px; }
   .artifact-tile { width: 210px; height: 340px; margin: -170px 0 0 -105px; }
   .detail-panel { grid-template-columns: 1fr; }
-  .detail-panel img { max-height: 300px; }
+  .detail-panel img { max-height: 300px; min-height: 220px; }
+}
+
+@media (max-width: 480px) {
+  .gallery-stage { height: 400px; }
+  .artifact-tile { width: 180px; height: 300px; margin: -150px 0 0 -90px; }
+  .detail-body { padding: var(--space-md); }
+  .detail-close { top: 8px; right: 8px; padding: 6px 12px; }
+  .detail-fields p { flex-direction: column; gap: 4px; }
+  .detail-fields strong { min-width: 0; }
 }
