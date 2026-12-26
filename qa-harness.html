@@ -88,6 +88,13 @@
         }
       });
       res.overflowing = res.overflowing.slice(0, 30);
+      res.wide = [];
+      d.querySelectorAll('body *').forEach(function (el) {
+        if (el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0) {
+          res.wide.push((el.tagName + '.' + el.className).slice(0, 38) + ' sw=' + el.scrollWidth + ' cw=' + el.clientWidth);
+        }
+      });
+      res.wide = res.wide.slice(0, 30);
     }
     var brand = d.querySelector('.nav-brand'), ctrl = d.querySelector('.nav-controls');
     if (brand && ctrl) {

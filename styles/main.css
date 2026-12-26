@@ -105,6 +105,7 @@ body {
 [data-lang="ta"] .tamil-text {
   font-family: var(--font-tamil);
   line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 img {
@@ -717,6 +718,13 @@ button {
 }
 
 @media (max-width: 480px) {
+  .main-nav { padding: 0 12px; gap: 6px; }
+  .nav-brand { font-size: 0.9rem; gap: 6px; flex: 0 0 auto; white-space: nowrap; }
+  .nav-brand .brand-tamil { font-size: 0.95rem; }
+  .nav-controls { gap: 6px; }
+  .lang-toggle button { padding: 5px 6px; font-size: 0.75rem; }
+  .nav-hamburger { padding: 6px; }
+  .nav-hamburger span { width: 20px; }
   .container { padding: 0 var(--space-md); }
   .card-grid, .feature-list, .footer-grid { grid-template-columns: 1fr; }
   .hero-content { padding: var(--space-md); }
